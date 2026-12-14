@@ -1,0 +1,37 @@
+
+name: Build Voltaire Client
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+      - master
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: gradle
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Build Voltaire Client
+        run: gradle build --no-daemon
+
+      - name: Upload Voltaire Client JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: VoltaireClient-1.21.11
+          path: build/libs/*-1.0.0.jar
+          if-no-files-found: error
